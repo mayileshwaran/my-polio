@@ -1,1506 +1,839 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mayileshwaran Portfolio</title>
-  <link rel="shortcut icon" href="./favicon.jpg" type="image/x-icon">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
-  <style>
-    body {
-      position: relative;
-      scroll-behavior: smooth;
-      overflow-x: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background-color: #ffffff;
-    }
-    section{
-      padding: 20px;
-      
-    }
-    .profile-img {
-      width: 200px;
-      height: 200px;
-      border-radius: 50%;
-      object-fit: cover;
-    }
-    .section-title {
-      margin-bottom: 1rem;
-      font-weight: bold;
-      font-size: 1.5rem;
-    }
-   #home{
-    width: 100%;
-    min-height: 100vh;
-
-    display: flex;
-    align-items: center;
-
-    background-image:
-      linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
-      url('./background.jpg');
-
-    background-size: cover;
-    background-repeat: no-repeat;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mayileshwaran | Full Stack Developer</title>
+<meta name="description" content="Mayileshwaran Deivendran - Full Stack Web Developer Portfolio">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="shortcut icon" href="./favicon.jpg" type="image/x-icon">
+<style>
+:root {
+  --bg: #061321;
+  --bg2: #0a1c30;
+  --card: #10263d;
+  --blue: #1479c9;
+  --green: #22c55e;
+  --text: #f2f7fc;
+  --muted: #9aadc0;
+  --border: rgba(255,255,255,.09);
 }
-    #home h1 {
-      font-size: 2.5rem;
-      color:white;
-    }
-    #home p {
-      font-size: 1.25rem;
-      color: whitesmoke;
-    }
-    footer {
-      background-color: #007bff;
-      color: white;
-      padding: 1rem;
-      text-align: center;
-      margin-top: 2rem;
-    }
-    .navbar {
-      background-color: #007bff !important;
-    }
-    .navbar .nav-link, .navbar .navbar-brand {
-      color: white !important;
-    }
-    .skill-card {
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      padding: 1rem;
-      text-align: center;
-      transition: transform 0.3s;
-    }
-    .skill-card:hover {
-      transform: scale(1.05);
-    }
-    .skill-icon {
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
-      color: #007bff;
-    }
+* {margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.7;
+}
+h1,h2,h3,h4 {font-family:'Space Grotesk',sans-serif}
+a {color:inherit;text-decoration:none}
+.container {width:min(1120px,90%);margin:auto}
+section {padding:95px 0}
+.section-heading {margin-bottom:42px}
+.section-heading span,.eyebrow {color:var(--green);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+.section-heading h2 {font-size:clamp(30px,5vw,42px);margin-top:8px}
+.section-heading p {color:var(--muted);margin-top:8px}
+.highlight {color:var(--green)}
+.btn {
+  display:inline-flex;align-items:center;gap:10px;
+  padding:13px 22px;border-radius:8px;font-weight:700;
+  background:var(--green);color:#04140b;
+  transition:.3s;border:1px solid var(--green)
+}
+.btn:hover {transform:translateY(-4px);box-shadow:0 10px 30px #22c55e30}
+.btn-outline {background:transparent;color:var(--text);border-color:var(--border)}
+.btn-outline:hover {border-color:var(--green);color:var(--green);box-shadow:none}
 
-    /* Animations */
-    .fade-in {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: all 1s ease;
-    }
-    .fade-in.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+/* Navigation */
+header {
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  background:rgba(6,19,33,.88);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border)
+}
+.nav {
+  height:75px;display:flex;align-items:center;justify-content:space-between
+}
+.logo {font:700 23px 'Space Grotesk';letter-spacing:-1px}
+.logo span {color:var(--green)}
+.nav-links {display:flex;gap:28px;align-items:center;list-style:none}
+.nav-links a {font-size:14px;color:var(--muted);transition:.3s}
+.nav-links a:hover,.nav-links a.active {color:var(--green)}
+.menu-btn {display:none;background:none;border:0;color:white;font-size:24px}
 
-
-    /* Return to Top Button */
-    #topBtn {
-      display: none;
-      position: fixed;
-      bottom: 20px;
-      right: 30px;
-      z-index: 99;
-      font-size: 20px;
-      background-color: #007bff;
-      color: white;
-      border: none;
-      outline: none;
-      cursor: pointer;
-      padding: 12px;
-      border-radius: 50%;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-    }
-    #topBtn:hover {
-      background-color: #0056b3;
-    }
-    #skills {
-  opacity: 0;
-  transform: translateY(100px);
-  transition: all 0.8s ease-out;
+/* Hero */
+.hero {
+  min-height:100vh;display:flex;align-items:center;
+  padding:130px 0 80px;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 85% 35%,#0c477033,transparent 38%),
+             radial-gradient(ellipse at 10% 90%,#12613b22,transparent 35%);
 }
-/* Initial State for Animation */
-.fade-parallax {
-  opacity: 0;
-  transform: translateY(60px);
-  transition: all 1s ease-out;
+.hero-grid {display:grid;grid-template-columns:1.3fr .7fr;gap:50px;align-items:center}
+.hero h1 {font-size:clamp(42px,7vw,72px);line-height:1.08;margin:18px 0}
+.hero h1 span {color:var(--green)}
+.hero-description {color:var(--muted);font-size:17px;max-width:650px;margin-bottom:30px}
+.hero-actions {display:flex;gap:14px;flex-wrap:wrap}
+.hero-tags {display:flex;gap:12px;flex-wrap:wrap;margin-top:35px}
+.hero-tags span {
+  padding:7px 13px;border:1px solid var(--border);
+  border-radius:6px;color:#b6c8d8;font-size:12px;background:#ffffff05
 }
-
-/* When Element Enters View */
-.fade-parallax.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-#skills.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.skill-card {
-  opacity: 0;
-  transform: translateX(100px);
-  transition: all 0.8s ease-out;
-}
-
-.skill-card.left {
-  transform: translateX(-100px);
-}
-
-.skill-card.show {
-  opacity: 1;
-  transform: translateX(0);
-}
-/* Projects section animation */
-#projects {
-  opacity: 0;
-  transform: translateY(100px);
-  transition: all 0.8s ease-out;
-}
-
-/* When in view */
-#projects.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-/* Studies section animation */
-#studies {
-  opacity: 0;
-  transform: translateY(100px);
-  transition: all 0.8s ease-out;
-}
-
-/* When in view */
-#studies.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-/* Common animation for cards */
-.reveal-card {
-  opacity: 0;
-  transform: translateY(60px);
-  transition: all 0.7s ease;
-}
-
-.reveal-card.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-.flip-card {
-  background-color: transparent;
-  width: 100%;
-  height: 160px;
-  perspective: 1000px;
-}
-
-.flip-card-inner {
+.hero-visual {
+  width: min(330px, 100%);
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 35px;
+  background: linear-gradient(145deg, #123b60, #0c2a43);
+  border: 2px solid #22c55e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   position: relative;
+  overflow: hidden;
+  box-shadow: 0 25px 80px #0005;
+}
+
+.hero-visual img {
   width: 100%;
   height: 100%;
-  text-align: center;
-  transition: transform 0.6s;
-  transform-style: preserve-3d;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: inherit;
 }
 
-.flip-card:hover .flip-card-inner {
-  transform: rotateY(180deg);
-}
-
-.flip-card-front, .flip-card-back {
+.hero-visual small {
   position: absolute;
-  width: 100%;
-  height: 100%;
-  padding: 1rem;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  backface-visibility: hidden;
-}
-
-.flip-card-front {
-  background: #ffffff;
-}
-
-.flip-card-back {
-  background: #007bff;
+  bottom: 15px;
   color: white;
-  transform: rotateY(180deg);
+  background: #071a2ddd;
+  padding: 8px 14px;
+  border-radius: 20px;
+  letter-spacing: 2px;
+  font-size: 10px;
 }
-.cursor {
-  display: inline-block;
-  color: black;
-  animation: blink 0.7s infinite;
-  font-weight: bold;
+.hero-visual {
+  width:min(330px,100%);aspect-ratio:1;margin:auto;
+  border-radius:35px;background:linear-gradient(145deg,#123b60,#0c2a43);
+  border:1px solid #22c55e55;display:flex;align-items:center;
+  justify-content:center;position:relative;box-shadow:0 25px 80px #0005
 }
+.hero-visual:before {
+  content:"";position:absolute;inset:15px;border:1px solid #22c55e44;
+  border-radius:25px
+}
+.hero-visual .initials {font:700 100px 'Space Grotesk';color:var(--green)}
+.hero-visual small {
+  position:absolute;bottom:30px;color:#c5d8e8;letter-spacing:3px;font-size:11px
+}
+.status {
+  display:inline-flex;align-items:center;gap:8px;color:#b8c9d7;font-size:13px
+}
+.status i {color:var(--green);font-size:9px}
 
-@keyframes blink {
-  0% { opacity: 1; }
-  50% { opacity: 0; }
-  100% { opacity: 1; }
+/* About */
+.about-grid {display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about-panel {
+  background:linear-gradient(145deg,#102b46,#0b1e32);
+  border:1px solid var(--border);padding:32px;border-radius:16px
 }
-.card {
-  overflow: hidden; /* Prevent image overflow */
-  border-radius: 10px;
-  transition: box-shadow 0.3s ease;
-}
+.about-panel h3 {font-size:24px;margin-bottom:15px}
+.about-panel p {color:var(--muted);margin-bottom:15px}
+.stats {display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+.stat {padding:20px;background:#ffffff06;border:1px solid var(--border);border-radius:10px}
+.stat h3 {color:var(--green);font-size:27px}
+.stat p {font-size:12px;margin:0}
 
-.card-img-top {
-  transition: transform 0.5s ease;
-  width: 100%;
-  height: auto;
+/* Skills */
+.skills-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.skill {
+  padding:22px;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;transition:.3s
 }
+.skill:hover {transform:translateY(-5px);border-color:#22c55e77}
+.skill i {font-size:25px;color:var(--green);margin-bottom:12px}
+.skill h3 {font-size:16px}
+.skill p {color:var(--muted);font-size:12px;margin-top:4px}
 
-.card:hover .card-img-top {
-  transform: scale(1.1); /* Zooms image without exceeding card */
+/* Education */
+.timeline {max-width:800px;margin:auto;position:relative}
+.timeline:before {
+  content:"";position:absolute;left:12px;top:10px;bottom:10px;
+  width:2px;background:linear-gradient(var(--green),var(--blue))
 }
-.service-card {
-  border-radius: 12px;
-  transition: transform 0.4s ease, box-shadow 0.3s ease;
-  background-color: #fff;
+.timeline-item {position:relative;padding:0 0 35px 48px}
+.timeline-item:before {
+  content:"";position:absolute;left:5px;top:7px;width:16px;height:16px;
+  background:var(--green);border-radius:50%;border:4px solid var(--bg)
 }
+.timeline-card {
+  padding:23px;background:var(--card);border:1px solid var(--border);
+  border-radius:12px
+}
+.timeline-card h3 {font-size:20px}
+.timeline-card .year {color:var(--green);font-size:13px;font-weight:700}
+.timeline-card p {color:var(--muted);margin-top:8px;font-size:14px}
 
-.service-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+/* Projects */
+.projects-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.project {
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;transition:.3s
 }
+.project:hover {transform:translateY(-7px);border-color:#22c55e88}
+.project-cover {
+  height:175px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#123f67,#0b263d);position:relative
+}
+.project-cover:after {
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 70% 30%,#22c55e22,transparent 50%)
+}
+.project-cover i {font-size:53px;color:var(--green);z-index:1}
+.project-content {padding:21px}
+.project-content h3 {font-size:19px;margin-bottom:8px}
+.project-content p {font-size:13px;color:var(--muted);min-height:48px}
+.project-bottom {
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:18px;color:var(--green);font-size:12px;font-weight:700
+}
+.project-bottom i {margin-left:5px}
 
-.dark-mode .service-card {
-  background-color: #1c1c1c;
-  color: #f1f1f1;
+/* Services */
+.services-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.service {
+  padding:25px 20px;background:var(--card);
+  border:1px solid var(--border);border-radius:12px;transition:.3s
 }
-.testimonials-section {
-  background: url('./images/parallax-bg.jpg') center center fixed;
-  background-size: cover;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  position: relative;
-  color: rgb(0, 0, 0);
-}
+.service:hover {border-color:var(--green);transform:translateY(-5px)}
+.service i {font-size:27px;color:var(--green);margin-bottom:15px}
+.service h3 {font-size:17px;margin-bottom:8px}
+.service p {font-size:13px;color:var(--muted)}
 
-.testimonials-section .card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+/* Testimonials */
+.testimonials-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.testimonial {
+  padding:25px;background:var(--card);border:1px solid var(--border);
+  border-radius:12px
 }
+.testimonial .stars {color:var(--green);font-size:13px;margin-bottom:12px}
+.testimonial p {color:#c0cfdb;font-size:14px}
+.testimonial h4 {margin-top:18px;font-size:14px}
+.testimonial small {color:var(--muted)}
 
-.testimonials-section .card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+/* FAQ */
+.faq-list {max-width:850px}
+.faq-item {border-bottom:1px solid var(--border)}
+.faq-question {
+  width:100%;padding:20px 0;background:none;border:0;color:var(--text);
+  text-align:left;display:flex;justify-content:space-between;gap:20px;
+  font:600 16px 'DM Sans';cursor:pointer
 }
-.timeline {
-  position: relative;
-  padding: 2rem 0;
-  border-left: 3px solid #0d6efd;
-  margin-left: 2rem;
+.faq-question i {color:var(--green);transition:.3s}
+.faq-answer {display:none;color:var(--muted);font-size:14px;padding:0 25px 20px 0}
+.faq-item.open .faq-answer {display:block}
+.faq-item.open .faq-question i {transform:rotate(45deg)}
+
+/* Contact */
+.contact-grid {display:grid;grid-template-columns:.8fr 1.2fr;gap:30px}
+.contact-info,.contact-form {
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:28px
 }
-.timeline::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -2px;
-  width: 3px;
-  background: #0d6efd;
+.contact-info h3,.contact-form h3 {font-size:23px;margin-bottom:20px}
+.contact-detail {display:flex;gap:14px;margin:22px 0;align-items:center}
+.contact-detail i {
+  width:42px;height:42px;border-radius:9px;display:grid;place-items:center;
+  background:#22c55e18;color:var(--green)
 }
-.timeline-item {
-  position: relative;
-  margin-bottom: 2.5rem;
-  padding-left: 2.5rem;
+.contact-detail p {font-size:13px;color:var(--muted)}
+.contact-detail strong {font-size:14px;overflow-wrap:anywhere}
+.form-group {margin-bottom:16px}
+.form-group label {display:block;font-size:13px;margin-bottom:7px;color:#c7d4df}
+.form-group input,.form-group textarea {
+  width:100%;padding:13px 14px;background:#071a2b;
+  border:1px solid var(--border);border-radius:8px;
+  color:white;font:14px 'DM Sans';outline:none
 }
-.timeline-icon {
-  position: absolute;
-  left: -1.25rem;
-  top: 0;
-  background: #0d6efd;
-  color: white;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  text-align: center;
-  line-height: 2rem;
-  font-size: 1rem;
+.form-group input:focus,.form-group textarea:focus {border-color:var(--green)}
+.form-group textarea {min-height:120px;resize:vertical}
+.contact-form button {cursor:pointer}
+
+/* Footer */
+footer {padding:28px 0;border-top:1px solid var(--border);text-align:center}
+footer p {font-size:13px;color:var(--muted)}
+footer span {color:var(--green)}
+.socials {display:flex;justify-content:center;gap:18px;margin-bottom:15px}
+.socials a {color:var(--muted);font-size:18px}
+.socials a:hover {color:var(--green)}
+
+.reveal {opacity:0;transform:translateY(25px);transition:.7s}
+.reveal.visible {opacity:1;transform:translateY(0)}
+
+@media(max-width:900px) {
+  .hero-grid,.about-grid,.contact-grid {grid-template-columns:1fr}
+  .hero-visual {width:250px;grid-row:1}
+  .skills-grid,.services-grid {grid-template-columns:repeat(2,1fr)}
+  .projects-grid {grid-template-columns:repeat(2,1fr)}
 }
-.timeline-content {
-  background: #f8f9fa;
-  padding: 1rem;
-  border-radius: 0.5rem;
-  box-shadow: 0 0 10px rgba(0,0,0,0.05);
-}
-.timeline-content h4 {
-  margin-top: 0;
-  color: #0d6efd;
-}
-@media (max-width: 768px) {
-  .timeline {
-    margin-left: 1rem;
-    border-left: 2px solid #0d6efd;
+@media(max-width:650px) {
+  section {padding:70px 0}
+  .menu-btn {display:block}
+  .nav-links {
+    display:none;position:absolute;top:75px;left:0;width:100%;
+    padding:22px 5%;background:#091b2e;
+    flex-direction:column;align-items:flex-start;gap:18px;
+    border-bottom:1px solid var(--border)
   }
-  .timeline-icon {
-    width: 1.5rem;
-    height: 1.5rem;
-    font-size: 0.8rem;
-    line-height: 1.5rem;
-  }
+  .nav-links.show {display:flex}
+  .hero {min-height:auto;padding-top:125px}
+  .hero-grid {gap:35px}
+  .hero-visual {width:210px}
+  .hero-visual .initials {font-size:75px}
+  .hero h1 {font-size:43px}
+  .projects-grid,.testimonials-grid {grid-template-columns:1fr}
+  .skills-grid {grid-template-columns:repeat(2,1fr)}
+  .services-grid {grid-template-columns:1fr 1fr}
+  .about-panel {padding:23px}
 }
-@media (max-width:1150px){
-
-    #home{
-       
-       background-position:  right;
-    }
+@media(max-width:390px) {
+  .services-grid {grid-template-columns:1fr}
+  .hero h1 {font-size:37px}
 }
-
-
-
-@media (max-width:768px){
-
-    #home{
-        min-height: 70vh;
-padding-top: 50px;
-        background-image:
-          linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
-          url('./download.jpg');
-          align-items: start;
-          justify-content: center;
-        background-size: cover;
-       background-position:  right;
-    }
-
-    #home h1{
-        font-size: 1.2rem;
-    }
-
-    #home h5{
-        font-size: 1.5rem;
-    }
-    #home p{
-        font-size: 1rem;
-    }
-}
-  
-/* DARK MODE */
-.dark-mode {
-  background-color: #121212;
-  color: #f1f1f1;
-}
-
-.dark-mode .card,
-.dark-mode .navbar,
-.dark-mode .accordion-button,
-.dark-mode .accordion-body,
-.dark-mode .timeline-content,
-.dark-mode .form-control,
-.dark-mode .input-group-text,
-.dark-mode .carousel-item,
-.dark-mode .flip-card-front,
-.dark-mode .flip-card-back {
-  background-color: #1e1e1e !important;
-  color: #f1f1f1 !important;
-  border-color: #333 !important;
-}
-
-.dark-mode .navbar .nav-link,
-.dark-mode .navbar .navbar-brand {
-  color: #ffffff !important;
-}
-
-.dark-mode .section-title {
-  color: #ffffff;
-}
-
-.dark-mode a {
-  color: #90caf9;
-}
-
-.dark-mode .form-control::placeholder {
-  color: #aaa;
-}
-
-
-.dark-mode .banner,
-.dark-mode .fade-in,
-.dark-mode .reveal-card {
-  background-color: #1c1c1c !important;
-  color: #ffffff !important;
-}
-
-.dark-mode .navbar-toggler-icon {
-  filter: brightness(10); /* Makes the default icon white */
-}
-
-
-
-/* Contact form input and icon adjustments */
-.dark-mode #contact,
-.dark-mode #contact .form-control,
-.dark-mode #contact .form-label,
-.dark-mode #contact p,
-.dark-mode #contact a,
-.dark-mode #contact i,
-.dark-mode .section-title,
-.dark-mode #testimonials h2,
-.dark-mode #testimonials p,
-.dark-mode #testimonials strong {
-  color: #ffffff !important;
-}
-
-/* Force white icons for social links */
-.dark-mode #contact a i,
-.dark-mode .bi-instagram,
-.dark-mode .bi-linkedin,
-.dark-mode .bi-behance {
-  color: #ffffff !important;
-}
-
-/* Input fields background for contrast */
-.dark-mode #contact .form-control {
-  background-color: #1e1e1e !important;
-  border-color: #333 !important;
-}
-.navbar .nav-link {
-  position: relative;
-  transition: all 0.3s ease;
-}
-
-
-
-#services {
-  gap: 50px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-}
-.carousel button i{
-  color: black;
-}
-#review {
-  
-  display: flex;
-  flex-direction: column;
-  gap: 100px;
-  align-items: center;
-  justify-content: center;
-}
-#contact {
-  
-  display: flex;
-  flex-direction: column;
-}
-footer{
-  width: 100%;
-}
-@media (max-width: 576px) {
-  section {
-    padding-left: 20px !important;
-    padding-right: 20px !important;
-    overflow-x: hidden;
-  }
-
-  .row {
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-  }
-
-  .container,
-  .container-fluid {
-    max-width: 100vw !important;
-    overflow-x: hidden !important;
-  }
-
-  .carousel,
-  .carousel-inner,
-  .carousel-item {
-    max-width: 100% !important;
-    overflow-x: hidden;
-  }
-
-  img {
-    max-width: 100% !important;
-    height: auto !important;
-  }
- #home h1{
-        font-size: 1rem;
-    }
-
-    #home h5{
-        font-size: 1.3rem;
-    }
-    #home p{
-        font-size: 0.8rem;
-    }
-}
-  
-  .card,
-  .flip-card,
-  .flip-card-inner {
-    max-width: 100% !important;
-    box-sizing: border-box;
-  }
-/* Project card links */
-#projects a{
-    text-decoration: none;
-    color: #000;
-}
-
-/* Dark mode */
-.dark-mode #projects a{
-    color: #fff;
-}
-
-/* Keep same color after visiting */
-#projects a:visited,
-#projects a:hover,
-#projects a:active{
-    color: inherit;
-    text-decoration: none;
-}
-
 </style>
 </head>
-<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="70" tabindex="0">
-<button id="darkToggle" class="btn btn-dark position-fixed" style="top: 50%; right: 10px; z-index: 9999;">
-  <i class="bi bi-moon"></i>
-</button>
- data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="70" tabindex="0">
-  <!-- Navbar -->
-  <nav id="navbar" class="navbar navbar-expand-lg fixed-top">
-    <div class="container-fluid">
-      <a class="navbar-brand ms-5" href="#home"> Mayileshwaran's Portfolio</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto gap-3 me-5">
-          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-          <li class="nav-item"><a class="nav-link" href="#studies">Studies</a></li>
-          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-          <li class="nav-item"><a class="nav-link" href="#review">Review</a></li>
-          <li class="nav-item"><a class="nav-link" href="#about-me">About me</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
 
-  <!-- Home -->
- <section id="home" class="container-fluid px-5 fade-in min-vh-100">
-  <div class="row align-items-start  justify-content-start flex-column-reverse flex-md-row">
+<body>
 
-    <div class="col-md-7  text-start pt-md-3">
-      <h1 class="fw-bold display-3 display-lg-5">
-        Mayileshwaran Deivendran
-      </h1>
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo">M<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
 
-      <h5 class="display-4 fw-semibold">
-        <span id="typewriter"></span>
-        <span class="cursor text-light">|Full Stack Web Developer</span>
-      </h5>
-
-      <p class="lead">
-        I am a Full Stack Web Developer passionate about building complete and responsive web applications.
-        Currently pursuing my Postgraduate degree in Computer Applications.
-        Focused on enhancing my skills in full-stack development, and advanced backend systems.
-        Actively working on real-world projects to bridge academic learning with industry needs.
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="status"><i class="fa-solid fa-circle"></i> Full Stack Web Developer</div>
+      <p class="eyebrow" style="margin-top:22px">WELCOME TO MY PORTFOLIO</p>
+      <h1>Hi, I'm <span>Mayileshwaran</span></h1>
+      <h2 style="font-size:clamp(20px,3vw,27px);color:#c4d5e4;margin-bottom:18px">
+        I Build Digital Experiences.
+      </h2>
+      <p class="hero-description">
+        I am a Full Stack Web Developer passionate about building complete
+        and responsive web applications. Currently pursuing my postgraduate
+        degree in Computer Applications, I focus on full-stack development
+        and advanced backend systems.
       </p>
-    </div>
-
-    <div class="col-md-5 img text-center px-0">
-      <!-- Image -->
-    </div>
-
-  </div>
-</section>
-  </section>
-
-  <!-- Skills -->
- <section id="skills" class="container py-5">
-  <h2 class="section-title text-center">Skills</h2>
-  <div class="row g-4">
-    <!-- Skill Cards -->
-    <div class="col-6 col-md-3">
-      <div class="flip-card">
-        <div class="flip-card-inner">
-          <div class="flip-card-front">
-            <i class="bi bi-pencil-square skill-icon"></i>
-            <p>UI/UX</p>
-          </div>
-          <div class="flip-card-back">
-            <p>User Interface & Experience Design</p>
-          </div>
-        </div>
+      <div class="hero-actions">
+        <a href="#projects" class="btn">Explore Projects <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+      <div class="hero-tags">
+        <span>PHP</span><span>MySQL</span><span>JavaScript</span>
+        <span>React</span><span>UI/UX</span>
       </div>
     </div>
-
-    <div class="col-6 col-md-3">
-      <div class="flip-card">
-        <div class="flip-card-inner">
-          <div class="flip-card-front">
-            <i class="bi bi-filetype-html skill-icon"></i>
-            <p>HTML</p>
-          </div>
-          <div class="flip-card-back">
-            <p>Markup language for web content</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-6 col-md-3">
-      <div class="flip-card">
-        <div class="flip-card-inner">
-          <div class="flip-card-front">
-            <i class="bi bi-filetype-css skill-icon"></i>
-            <p>CSS</p>
-          </div>
-          <div class="flip-card-back">
-            <p>Style sheets for web design</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-6 col-md-3">
-      <div class="flip-card">
-        <div class="flip-card-inner">
-          <div class="flip-card-front">
-            <i class="bi bi-bootstrap skill-icon"></i>
-            <p>Bootstrap</p>
-          </div>
-          <div class="flip-card-back">
-            <p>Responsive CSS framework</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-6 col-md-3">
-      <div class="flip-card">
-        <div class="flip-card-inner">
-          <div class="flip-card-front">
-            <i class="bi bi-github skill-icon"></i>
-            <p>GitHub</p>
-          </div>
-          <div class="flip-card-back">
-            <p>Version control repository hosting</p>
-          </div>
-        </div>
-      </div>
-      
-    </div>
-
-    <div class="col-6 col-md-3">
-      <div class="flip-card">
-        <div class="flip-card-inner">
-          <div class="flip-card-front">
-            <i class="bi bi-filetype-js skill-icon"></i>
-            <p>JavaScript</p>
-          </div>
-          <div class="flip-card-back">
-            <p>Dynamic scripting for websites</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-6 col-md-3">
-      <div class="flip-card">
-        <div class="flip-card-inner">
-          <div class="flip-card-front">
-            <i class="bi bi-code-slash skill-icon"></i>
-            <p>jQuery</p>
-          </div>
-          <div class="flip-card-back">
-            <p>JavaScript library for DOM manipulation</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-6 col-md-3">
-      <div class="flip-card">
-        <div class="flip-card-inner">
-          <div class="flip-card-front">
-            <i class="fa-brands fa-react skill-icon"></i>
-            <p>React</p>
-          </div>
-          <div class="flip-card-back">
-            <p>JavaScript library for building UIs</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-6 col-md-3">
-      <div class="flip-card">
-        <div class="flip-card-inner">
-          <div class="flip-card-front">
-            <i class="bi bi-filetype-php skill-icon"></i>
-            <p>PHP</p>
-          </div>
-          <div class="flip-card-back">
-            <p>Server-side scripting language</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-6 col-md-3">
-      <div class="flip-card">
-        <div class="flip-card-inner">
-          <div class="flip-card-front">
-            <i class="bi bi-database skill-icon"></i>
-            <p>MySQL</p>
-          </div>
-          <div class="flip-card-back">
-            <p>Relational database management</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-6 col-md-3">
-      <div class="flip-card">
-        <div class="flip-card-inner">
-          <div class="flip-card-front">
-            <i class="bi bi-wordpress skill-icon"></i>
-            <p>WordPress</p>
-          </div>
-          <div class="flip-card-back">
-            <p>CMS for creating websites/blogs</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-6 col-md-3">
-      <div class="flip-card">
-        <div class="flip-card-inner">
-          <div class="flip-card-front">
-            <i class="bi bi-graph-up-arrow skill-icon"></i>
-            <p>SEO</p>
-          </div>
-          <div class="flip-card-back">
-            <p>Search engine optimization techniques</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-6 col-md-3">
-      <div class="flip-card">
-        <div class="flip-card-inner">
-          <div class="flip-card-front">
-            <i class="bi bi-layers-half skill-icon"></i>
-            <p>Laravel</p>
-          </div>
-          <div class="flip-card-back">
-            <p>PHP framework for web apps</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-6 col-md-3">
-      <div class="flip-card">
-        <div class="flip-card-inner">
-          <div class="flip-card-front">
-            <i class="bi bi-brush skill-icon"></i>
-            <p>Photoshop</p>
-          </div>
-          <div class="flip-card-back">
-            <p>Image editing and design tool</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-6 col-md-3">
-      <div class="flip-card">
-        <div class="flip-card-inner">
-          <div class="flip-card-front">
-            <i class="fa-brands fa-figma skill-icon"></i>
-            <p>Figma</p>
-          </div>
-          <div class="flip-card-back">
-            <p>Collaborative UI design tool</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-6 col-md-3">
-      <div class="flip-card">
-        <div class="flip-card-inner">
-          <div class="flip-card-front">
-            <i class="fa-brands fa-figma skill-icon"></i>
-            <p>Figjam</p>
-          </div>
-          <div class="flip-card-back">
-            <p>Figma's whiteboard collaboration tool</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+   <div class="hero-visual">
+  <img src="./my image.png" alt="Mayileshwaran - Full Stack Developer">
+  <small>DEVELOPER • CREATOR</small>
+</div>
 </section>
 
-
-  <!-- Studies -->
-  <section id="studies" class="container py-5">
-  <h2 class="section-title text-center mb-5">My Academic Journey</h2>
-  <div class="timeline">
-
-    <div class="timeline-item">
-      <div class="timeline-icon"><i class="bi bi-journal-bookmark-fill"></i></div>
-      <div class="timeline-content">
-        <h4>SSLC - 2020</h4>
-        <p>
-          Completed SSLC with <strong>53%</strong> at St. Joseph Matric Hr. Sec. School, Madurai.<br>
-          Built strong academic fundamentals and developed interest in logical thinking.<br>
-          Gained early exposure to computer basics that laid the foundation for tech curiosity.
-        </p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-icon"><i class="bi bi-mortarboard-fill"></i></div>
-      <div class="timeline-content">
-        <h4>HSC - 2022</h4>
-        <p>
-          Secured <strong>83%</strong> in HSC specializing in Computer Applications and Accountancy.<br>
-          Explored programming concepts and logical reasoning through practical coursework.<br>
-          Participated in school tech events and strengthened communication skills.
-        </p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-icon"><i class="bi bi-award-fill"></i></div>
-      <div class="timeline-content">
-        <h4>BCA - 2025</h4>
-        <p>
-          Graduated with <strong>70% (7.6 CGPA)</strong> from The American College, Madurai.<br>
-          Learned languages like C, Java, PHP, and web development tools.<br>
-          Built real-time mini projects and gained exposure to team collaboration.
-        </p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-icon"><i class="bi bi-journal-richtext"></i></div>
-      <div class="timeline-content">
-        <h4>MCA - Present</h4>
-        <p>
-          Pursuing MCA at KLN Engineering College, focusing on full-stack development.<br>
-          Working on advanced backend systems, frameworks, and real-world applications.<br>
-          Aiming to be industry-ready with strong development and teamwork skills.
-        </p>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-  <!-- Projects -->
-  <section id="projects" class="container py-5 reveal-card fade-in">
-    <h2 class="section-title text-center py-5">Projects</h2>
-    <div class="row">
-    <div class="col-md-6 mb-4">
-      <div class="card h-100">
-        <img src="./images/Capture4.PNG" class="card-img-top img-fluid" alt="Fetal Health Care">
-        <div class="card-body">
-          <h5 class="card-title">Fetal Health Care</h5>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-6 mb-4">
-      <div class="card h-100">
-        <img src="./gym 1.png" class="card-img-top img-fluid" alt="Gymso">
-        <div class="card-body">
-          <h5 class="card-title">Gymso</h5>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-6 mb-4">
-      <div class="card h-100">
-        <img src="./images/s.PNG" class="card-img-top img-fluid" alt="College Finder">
-        <div class="card-body">
-          <h5 class="card-title">College Finder</h5>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-6 mb-4">
-      <div class="card h-100">
-        <img src="./images/vm.PNG" class="card-img-top img-fluid" alt="Village Management">
-        <div class="card-body">
-          <h5 class="card-title">Village Management </h5>
-        </div>
-      </div>
-    </div>
-     <div class="col-md-6 mb-4">
-      <a href="https://sellamenterprises.in/" target="_blank" class="red">
-      <div class="card h-100">
-        <img src="./sellam.PNG" class="card-img-top img-fluid" alt="College Finder">
-        <div class="card-body">
-          <h5 class="card-title">Sellam Enterprises</h5></a>
-        </div>
-      </div>
-    </div>
-     <div class="col-md-6 mb-4">
-      <div class="card h-100">
-        <img src="./timesnew.PNG" class="card-img-top img-fluid" alt="College Finder">
-        <div class="card-body">
-          <h5 class="card-title">timesnew</h5>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-6 mb-4">
-      <div class="card h-100">
-        <img src="./images/turf.PNG" class="card-img-top img-fluid" alt="College Finder">
-        <div class="card-body">
-          <h5 class="card-title">Turfbook</h5>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-6 mb-4">
-      <div class="card h-100">
-        <img src="./images/mng.PNG" class="card-img-top img-fluid" alt="College Finder">
-        <div class="card-body">
-          <h5 class="card-title">Event Management</h5>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-6 mb-4">
-      <div class="card h-100">
-        <img src="./images/constr.PNG" class="card-img-top img-fluid" alt="College Finder">
-        <div class="card-body">
-          <h5 class="card-title">Constructions</h5>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-6 mb-4">
-      <div class="card h-100">
-        <img src="./images/vetri.PNG" class="card-img-top img-fluid" alt="College Finder">
-        <div class="card-body">
-          <h5 class="card-title">Vetri tamilnadu</h5>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-6 mb-4">
-      <div class="card h-100">
-        <img src="./images/lifeblood.PNG" class="card-img-top img-fluid" alt="College Finder">
-        <div class="card-body">
-          <h5 class="card-title">life drop</h5>
-        </div>
-      </div>
-    </div>
-     <div class="col-md-6 mb-4">
-      <div class="card h-100">
-        <img src="./images/hall.PNG" class="card-img-top img-fluid" alt="College Finder">
-        <div class="card-body">
-          <h5 class="card-title">hall Management</h5>
-        </div>
-      </div>
-    </div>
-  </div>
-  
-  </section>
-<section id="services" class="container py-5 fade-parallax">
-  <h2 class="section-title text-center mb-4">Services</h2>
-
-  <!-- Carousel Start -->
-  <div id="servicesCarousel" class="carousel slide" data-bs-ride="carousel">
-
-    <!-- Indicators -->
-    <div class="carousel-indicators mb-0">
-      <button type="button" data-bs-target="#servicesCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Web App"></button>
-      <button type="button" data-bs-target="#servicesCarousel" data-bs-slide-to="1" aria-label="Web Design"></button>
-      <button type="button" data-bs-target="#servicesCarousel" data-bs-slide-to="2" aria-label="Graphic Design"></button>
-      <button type="button" data-bs-target="#servicesCarousel" data-bs-slide-to="3" aria-label="UI/UX Design"></button>
-    </div>
-
-    <!-- Carousel items -->
-    <div class="carousel-inner text-center">
-
-      <!-- Web App -->
-      <div class="carousel-item active">
-        <div class="card mx-auto p-4 shadow service-card" style="max-width: 500px;">
-          <i class="bi bi-window-fullscreen display-4 text-primary mb-3"></i>
-          <h5 class="fw-bold">Web Application</h5>
-          <p>I build dynamic and scalable web applications using technologies like Laravel, React, and MySQL tailored to solve real-world needs.</p>
-        </div>
-      </div>
-
-      <!-- Website Design -->
-      <div class="carousel-item">
-        <div class="card mx-auto p-4 shadow service-card" style="max-width: 500px;">
-          <i class="bi bi-laptop display-4 text-success mb-3"></i>
-          <h5 class="fw-bold">Website Design</h5>
-          <p>Designing clean, responsive, and user-friendly interfaces with HTML, CSS, Bootstrap, and Figma for better web Design experiences.</p>
-        </div>
-      </div>
-
-      <!-- Graphic Design -->
-      <div class="carousel-item">
-        <div class="card mx-auto p-4 shadow service-card" style="max-width: 500px;">
-          <i class="bi bi-palette-fill display-4 text-danger mb-3"></i>
-          <h5 class="fw-bold">Graphic Design</h5>
-          <p>Crafting professional visuals, logos, posters, and branding materials using tools like Photoshop and Illustrator for your brand impact.</p>
-        </div>
-      </div>
-
-      <!-- UI/UX Design (NEW) -->
-      <div class="carousel-item">
-        <div class="card mx-auto p-4 shadow service-card" style="max-width: 500px;">
-          <i class="bi bi-pc-display display-4 text-info mb-3"></i>
-          <h5 class="fw-bold">UI/UX Design</h5>
-          <p>Creating user-centered, intuitive, and aesthetically pleasing interface designs using Figma, Adobe XD, and wireframing tools.</p>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Controls -->
-    <button class="carousel-control-prev" type="button" data-bs-target="#servicesCarousel" data-bs-slide="prev">
-      <span class="carousel-control-prev-icon"></span>
-    </button>
-    <button class="carousel-control-next" type="button" data-bs-target="#servicesCarousel" data-bs-slide="next">
-      <span class="carousel-control-next-icon"></span>
-    </button>
-
-  </div>
-</section>
-
- <!-- Contact -->
-<section id="contact" class="container py-5 fade-parallax">
-  <h2 class="section-title text-center mb-5">Contact Me</h2>
-
-  <!-- Unified Card -->
-  <div class="card shadow p-4">
-    
-          
-    <!-- Social Icons (Top Row) -->
-    <div class="row justify-content-between align-items-center mb-4 px-3">
-      <div class="col text-start">
-        <a href="https://www.instagram.com/iam_mayilesh/?igsh=dndmaDhwa2FsNGgw#" target="_blank" class="text-dark fs-4"><i class="bi bi-instagram"></i></a>
-      </div>
-      <div class="col text-center">
-        <a href="https://www.linkedin.com/in/mayileshwaran-undefined-31623a33b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="text-dark fs-4"><i class="bi bi-linkedin"></i></a>
-      </div>
-      <div class="col text-end">
-       <a href="https://www.behance.net/mayilesmayiles" target="_blank" class="text-dark fs-4"><i class="bi bi-behance"></i></a>
-      </div>
-    </div>
-
-    <!-- Contact Info + Form in One Box -->
-    <div class="row align-items-start">
-      
-      <!-- Contact Info -->
-      <div class="col-md-5 mb-5 mb-md-0">
-        <h4 class="mb-3">Let’s connect!</h4>
-        <p>
-  <i class="bi bi-envelope-fill me-2 text-primary"></i>
-  <a href="mailto:mayileshwaran2005@gmail.com" class="text-decoration-none text-dark">
-    mayileshwaran2005@gmail.com
-  </a>
-</p>
-<p>
-  <i class="bi bi-phone-fill me-2 text-primary"></i>
-  <a href="tel:+919677929212" class="text-decoration-none text-dark">
-    +91 96779 29212
-  </a>
-</p>
-
-        <i class="bi bi-geo-alt-fill text-primary"></i>   Paravai, Madurai </p>
-       
-      </div>
-
-      <!-- Contact Form -->
-      <div class="col-md-7">
-        <form>
-          <div class="mb-3">
-            <label for="name" class="form-label">Name</label>
-            <div class="input-group">
-              <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
-              <input type="text" class="form-control" id="name" required>
-            </div>
-          </div>
-
-          <div class="mb-3">
-            <label for="email" class="form-label">Email</label>
-            <div class="input-group">
-              <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
-              <input type="email" class="form-control" id="email" required>
-            </div>
-          </div>
-
-          <div class="mb-3">
-            <label for="message" class="form-label">Message</label>
-            <textarea class="form-control" id="message" rows="2" required></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-primary w-100">Send Message</button>
-        </form>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-
-
- <section id="review" class="testimonials-section py-5 text-white fade-parallax">
+<!-- ABOUT -->
+<section id="about">
   <div class="container">
-    <h2 class="section-title text-center text-dark mb-5" data-aos="fade-down">Testimonials</h2>
+    <div class="section-heading reveal">
+      <span>Discover My Journey</span>
+      <h2>About <span class="highlight">Me</span></h2>
+    </div>
+    <div class="about-grid reveal">
+      <div class="about-panel">
+        <h3>Turning Ideas Into <span class="highlight">Solutions</span></h3>
+        <p>
+          I'm Mayileshwaran Deivendran, a passionate Full Stack Web Developer
+          currently pursuing my MCA. I enjoy creating responsive, efficient
+          and scalable web applications.
+        </p>
+        <p>
+          My journey combines academic learning with practical project
+          development. I continuously explore new technologies and work
+          towards building solutions for real-world needs.
+        </p>
+        <a href="#contact" class="btn" style="margin-top:8px">Let's Connect</a>
+      </div>
+      <div>
+        <div class="stats">
+          <div class="stat"><h3>10+</h3><p>Portfolio Projects</p></div>
+          <div class="stat"><h3>Full Stack</h3><p>Development Focus</p></div>
+          <div class="stat"><h3>MCA</h3><p>Current Education</p></div>
+          <div class="stat"><h3>UI/UX</h3><p>Design Interest</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--bg2)">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span>What I Work With</span>
+      <h2>Technical <span class="highlight">Skills</span></h2>
+      <p>Technologies and tools I use to bring ideas to life.</p>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill"><i class="fa-brands fa-html5"></i><h3>HTML</h3><p>Web page structure</p></div>
+      <div class="skill"><i class="fa-brands fa-css3-alt"></i><h3>CSS</h3><p>Responsive styling</p></div>
+      <div class="skill"><i class="fa-brands fa-bootstrap"></i><h3>Bootstrap</h3><p>Responsive framework</p></div>
+      <div class="skill"><i class="fa-brands fa-js"></i><h3>JavaScript</h3><p>Dynamic web experiences</p></div>
+      <div class="skill"><i class="fa-brands fa-php"></i><h3>PHP</h3><p>Backend development</p></div>
+      <div class="skill"><i class="fa-solid fa-database"></i><h3>MySQL</h3><p>Database management</p></div>
+      <div class="skill"><i class="fa-brands fa-react"></i><h3>React</h3><p>Frontend development</p></div>
+      <div class="skill"><i class="fa-brands fa-laravel"></i><h3>Laravel</h3><p>PHP framework</p></div>
+      <div class="skill"><i class="fa-brands fa-wordpress"></i><h3>WordPress</h3><p>Content management</p></div>
+      <div class="skill"><i class="fa-brands fa-github"></i><h3>GitHub</h3><p>Version control</p></div>
+      <div class="skill"><i class="fa-brands fa-figma"></i><h3>Figma</h3><p>UI/UX design</p></div>
+      <div class="skill"><i class="fa-solid fa-pen-nib"></i><h3>Photoshop</h3><p>Graphic design</p></div>
+      <div class="skill"><i class="fa-solid fa-object-group"></i><h3>UI/UX</h3><p>User experience design</p></div>
+      <div class="skill"><i class="fa-solid fa-magnifying-glass-chart"></i><h3>SEO</h3><p>Search optimization</p></div>
+      <div class="skill"><i class="fa-solid fa-people-group"></i><h3>FigJam</h3><p>Collaboration and planning</p></div>
+      <div class="skill"><i class="fa-brands fa-js"></i><h3>jQuery</h3><p>DOM manipulation</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span>My Academic Journey</span>
+      <h2>Education & <span class="highlight">Learning</span></h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-card">
+          <span class="year">2020</span>
+          <h3>SSLC</h3>
+          <p>Completed SSLC with 53% at St. Joseph Matric Hr. Sec. School, Madurai. Built strong academic fundamentals and developed an interest in logical thinking.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-card">
+          <span class="year">2022</span>
+          <h3>Higher Secondary Certificate</h3>
+          <p>Secured 83% in HSC, specializing in Computer Applications and Accountancy. Explored programming concepts and logical reasoning.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-card">
+          <span class="year">2022 – 2025</span>
+          <h3>Bachelor of Computer Applications</h3>
+          <p>Graduated with 70% (7.6 CGPA) from The American College, Madurai. Learned C, Java, PHP and web development technologies.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-card">
+          <span class="year">Present</span>
+          <h3>Master of Computer Applications</h3>
+          <p>Pursuing MCA at KLN Engineering College, focusing on full-stack development, backend systems, frameworks and real-world applications.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background:var(--bg2)">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span>What I've Created</span>
+      <h2>My <span class="highlight">Projects</span></h2>
+      <p>A collection of academic, practical and web development projects.</p>
+    </div>
+    <div class="projects-grid reveal">
+
+      <article class="project">
+        <div class="project-cover"><i class="fa-solid fa-heart-pulse"></i></div>
+        <div class="project-content">
+          <h3>Fetal Health Care</h3>
+          <p>A healthcare-focused project designed to support fetal health information and monitoring.</p>
+          <div class="project-bottom"><span>Healthcare</span><span>Project 01</span></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-cover"><i class="fa-solid fa-dumbbell"></i></div>
+        <div class="project-content">
+          <h3>Gymso</h3>
+          <p>A gym and fitness website concept with a clean layout and responsive user interface.</p>
+          <div class="project-bottom"><span>Website Design</span><span>Project 02</span></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-cover"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="project-content">
+          <h3>College Finder</h3>
+          <p>A project designed to help users explore and discover college-related information.</p>
+          <div class="project-bottom"><span>Education</span><span>Project 03</span></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-cover"><i class="fa-solid fa-people-roof"></i></div>
+        <div class="project-content">
+          <h3>Village Management</h3>
+          <p>A family and household management system for maintaining village-level information.</p>
+          <div class="project-bottom"><span>Management System</span><span>Project 04</span></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-cover"><i class="fa-solid fa-truck"></i></div>
+        <div class="project-content">
+          <h3>Sellam Enterprises</h3>
+          <p>A business website developed to present transport and enterprise services online.</p>
+          <div class="project-bottom">
+            <span>Business Website & web application</span>
+            <a href="https://sellamenterprises.in" target="_blank" rel="noopener">Visit <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-cover"><i class="fa-solid fa-clock"></i></div>
+        <div class="project-content">
+          <h3>timesnew</h3>
+          <p>A web project included in my original portfolio.</p>
+          <div class="project-bottom"><span>Web Project</span><span>Project 06</span></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-cover"><i class="fa-solid fa-futbol"></i></div>
+        <div class="project-content">
+          <h3>Turfbook</h3>
+          <p>A turf booking application concept for managing sports ground reservations.</p>
+          <div class="project-bottom"><span>Booking System</span><span>Project 07</span></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-cover"><i class="fa-solid fa-calendar-check"></i></div>
+        <div class="project-content">
+          <h3>Event Management</h3>
+          <p>A project focused on organizing and managing event-related information.</p>
+          <div class="project-bottom"><span>Management</span><span>Project 08</span></div>
+        </div>
+      </article>
+
     
-    <div class="row g-4 justify-content-center">
-      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-        <div class="card bg-dark bg-opacity-75 text-white shadow p-4 border-0">
-          <p>"Mayileshwaran is a quick learner and team player. He excels at turning ideas into functional websites!"</p>
-          <strong class="mt-3 d-block">— Varshini, Young Poet</strong>
-        </div>
-      </div>
+<!-- PROPHECY AI -->
+<article class="project">
+  <div class="project-cover">
+    <i class="fa-solid fa-house-chimney"></i>
+  </div>
+  <div class="project-content">
+    <h3>PROPHECY AI</h3>
+    <p>AI-powered real estate property price prediction platform using property details and location-based information.</p>
+    <div class="project-bottom">
+      <span>AI / Machine Learning</span>
+      <span>Featured</span>
+    </div>
+  </div>
+</article>
+
+<!-- ENTERPRISE HCM -->
+<article class="project">
+  <div class="project-cover">
+    <i class="fa-solid fa-users-gear"></i>
+  </div>
+  <div class="project-content">
+    <h3>Enterprise HCM</h3>
+    <p>Enterprise Human Capital Management solution covering employee management, attendance, leave management and payroll.</p>
+    <div class="project-bottom">
+      <span>Enterprise System</span>
+      <span>Featured</span>
+    </div>
+  </div>
+</article>
+
+<!-- HOSTELHUB -->
+<article class="project">
+  <div class="project-cover">
+    <i class="fa-solid fa-hotel"></i>
+  </div>
+  <div class="project-content">
+    <h3>HostelHub</h3>
+    <p>Hostel discovery and booking platform with accommodation management, room availability, booking and payment features.</p>
+    <div class="project-bottom">
+      <span>Django / Web App</span>
+      <span>Featured</span>
+    </div>
+  </div>
+</article>
+
+<!-- MADURAI CHANDRU TRAVELS -->
+<article class="project">
+  <div class="project-cover">
+    <i class="fa-solid fa-car-side"></i>
+  </div>
+  <div class="project-content">
+    <h3>Madurai Chandru Travels</h3>
+    <p>Travel business website showcasing vehicle services, tour information and customer enquiry facilities.</p>
+    <div class="project-bottom">
+      <span>Business Website</span>
+      <a href="https://maduraichandrutravels.in"
+         target="_blank" rel="noopener">
+        Live Website <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </a>
+    </div>
+  </div>
+</article>
+
       
-      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-        <div class="card bg-dark bg-opacity-75 text-white shadow p-4 border-0">
-          <p>"A highly motivated developer who consistently delivers high-quality code. A great team member!"</p>
-          <strong class="mt-3 d-block">— Madhan, Software Engineer</strong>
+      <article class="project">
+        <div class="project-cover"><i class="fa-solid fa-droplet"></i></div>
+        <div class="project-content">
+          <h3>Life Drop</h3>
+          <p>A project included in my portfolio, focused on a life-saving and social theme.</p>
+          <div class="project-bottom"><span>Social Initiative</span><span>Project 13</span></div>
         </div>
-      </div>
+      </article>
 
-      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-        <div class="card bg-dark bg-opacity-75 text-white shadow p-4 border-0">
-          <p>"Working with Mayileshwaran was a pleasure. His attention  and problem-solving skills stand out."</p>
-          <strong class="mt-3 d-block">— Joshua, Software Engineer</strong>
+      <article class="project">
+        <div class="project-cover"><i class="fa-solid fa-hotel"></i></div>
+        <div class="project-content">
+          <h3>Hall Management</h3>
+          <p>A management-oriented project for handling hall-related information and operations.</p>
+          <div class="project-bottom"><span>Management System</span><span>Project 14</span></div>
         </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span>What I Can Do</span>
+      <h2>My <span class="highlight">Services</span></h2>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service">
+        <i class="fa-solid fa-code"></i>
+        <h3>Web Application</h3>
+        <p>Building dynamic and scalable web applications using technologies such as Laravel, React and MySQL.</p>
+      </div>
+      <div class="service">
+        <i class="fa-solid fa-laptop-code"></i>
+        <h3>Website Design</h3>
+        <p>Designing clean, responsive and user-friendly websites using HTML, CSS, Bootstrap and Figma.</p>
+      </div>
+      <div class="service">
+        <i class="fa-solid fa-palette"></i>
+        <h3>Graphic Design</h3>
+        <p>Creating professional visuals, logos, posters and branding materials for businesses.</p>
+      </div>
+      <div class="service">
+        <i class="fa-solid fa-pen-ruler"></i>
+        <h3>UI/UX Design</h3>
+        <p>Creating intuitive and user-centered interfaces using Figma, wireframes and design principles.</p>
       </div>
     </div>
   </div>
 </section>
-<section id="about-me" class="container py-5 fade-parallax">
-  <h2 class="section-title mb-4 text-center" >About Me - FAQs</h2>
-  <div class="accordion" id="aboutMeAccordion">
 
-    <!-- Question 1 -->
-    <div class="accordion-item mb-4">
-      <h2 class="accordion-header" id="q1">
-        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a1" aria-expanded="false" aria-controls="a1">
-          Who are you?
-        </button>
-      </h2>
-      <div id="a1" class="accordion-collapse collapse" aria-labelledby="q1" data-bs-parent="#aboutMeAccordion">
-        <div class="accordion-body">
-          I'm Mayileshwaran Deivendran, a passionate Full Stack Web Developer currently pursuing my MCA. I specialize in building responsive, efficient, and scalable web applications.
-        </div>
+<!-- TESTIMONIALS -->
+<section style="background:var(--bg2)" id="testimonials">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span>People Say</span>
+      <h2>Testimonials</h2>
+    </div>
+    <div class="testimonials-grid reveal">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"Mayileshwaran is a quick learner and team player. He excels at turning ideas into functional websites!"</p>
+        <h4>Varshini</h4><small>Young Poet</small>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"A highly motivated developer who consistently delivers high-quality code. A great team member!"</p>
+        <h4>Madhan</h4><small>Software Engineer</small>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"Working with Mayileshwaran was a pleasure. His attention and problem-solving skills stand out."</p>
+        <h4>Joshua</h4><small>Software Engineer</small>
       </div>
     </div>
-
-    <!-- Question 2 -->
-    <div class="accordion-item mb-4">
-      <h2 class="accordion-header" id="q2">
-        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a2" aria-expanded="false" aria-controls="a2">
-          What technologies are you skilled in?
-        </button>
-      </h2>
-      <div id="a2" class="accordion-collapse collapse" aria-labelledby="q2" data-bs-parent="#aboutMeAccordion">
-        <div class="accordion-body">
-          I’m proficient in HTML, CSS, JavaScript, Bootstrap, React, PHP, MySQL, Laravel, WordPress, and more. I also have experience with GitHub and UI/UX tools like Figma and Photoshop.
-        </div>
-      </div>
-    </div>
-
-    <!-- Question 3 -->
-    <div class="accordion-item mb-4">
-      <h2 class="accordion-header" id="q3">
-        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a3" aria-expanded="false" aria-controls="a3">
-          What kind of projects have you worked on?
-        </button>
-      </h2>
-      <div id="a3" class="accordion-collapse collapse" aria-labelledby="q3" data-bs-parent="#aboutMeAccordion">
-        <div class="accordion-body">
-          I've worked on various projects including Fetal Health Care, College Finder, Gymso website, and a Village Management System. These projects demonstrate my full-stack capabilities and problem-solving skills.
-        </div>
-      </div>
-    </div>
-
-    <!-- Question 4 -->
-    <div class="accordion-item mb-4">
-      <h2 class="accordion-header" id="q4">
-        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a4" aria-expanded="false" aria-controls="a4">
-          What are your goals?
-        </button>
-      </h2>
-      <div id="a4" class="accordion-collapse collapse" aria-labelledby="q4" data-bs-parent="#aboutMeAccordion">
-        <div class="accordion-body">
-          My goal is to become an industry-ready full stack developer by building impactful real-world applications, collaborating in innovative environments, and continuously improving my skill set.
-        </div>
-      </div>
-    </div>
-
-    <!-- Question 5 -->
-    <div class="accordion-item">
-      <h2 class="accordion-header" id="q5">
-        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a5" aria-expanded="false" aria-controls="a5">
-          What makes you unique?
-        </button>
-      </h2>
-      <div id="a5" class="accordion-collapse collapse" aria-labelledby="q5" data-bs-parent="#aboutMeAccordion">
-        <div class="accordion-body">
-          I combine academic knowledge with real-world project experience. My ability to quickly learn, adapt, and apply new technologies helps me stand out as a versatile and reliable developer.
-        </div>
-      </div>
-    </div>
-
   </div>
 </section>
 
-
-  <!-- Footer -->
- <footer class="bg-primary text-white pt-4 mt-5">
-  <!-- <div class="container text-center">
-    <div class="row justify-content-center">
-      <div class="col-md-3 mb-4 text-md-start">
-        <h5>Contact Me</h5>
-        <p><i class="bi bi-telephone"></i> <a href="tel:+919677929212" class="text-white text-decoration-none">+91 9677929212</a></p>
-        <p><i class="bi bi-geo-alt"></i> MADURAI</p>
-        <p><i class="bi bi-envelope"></i> <a href="mailto:mayileshwaran2005@gmail.com" class="text-white text-decoration-none">mayileshwaran2005@gmail.com</a></p>
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span>Frequently Asked Questions</span>
+      <h2>About Me – <span class="highlight">FAQs</span></h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-question">Who are you? <i class="fa-solid fa-plus"></i></button>
+        <div class="faq-answer">I'm Mayileshwaran Deivendran, a passionate Full Stack Web Developer currently pursuing my MCA. I specialize in building responsive, efficient and scalable web applications.</div>
       </div>
-      <div class="col-md-3">
-        <h5>Follow Me</h5>
-        <div class="d-flex justify-content-center gap-3">
-          <a href="https://www.instagram.com/master_mayilesh_23/?igsh=dndmaDhwa2FsNGgw#" target="_blank" class="text-white"><i class="bi bi-instagram fs-4"></i></a>
-          <a href="https://www.linkedin.com/in/mayileshwaran-undefined-31623a33b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="text-white"><i class="bi bi-linkedin fs-4"></i></a>
-          <a href="https://www.behance.net/mayilesmayiles" target="_blank" class="text-white"><i class="bi bi-behance fs-4"></i></a>
+      <div class="faq-item">
+        <button class="faq-question">What technologies are you skilled in? <i class="fa-solid fa-plus"></i></button>
+        <div class="faq-answer">My portfolio includes HTML, CSS, JavaScript, Bootstrap, React, PHP, MySQL, Laravel, WordPress, GitHub, Figma and Photoshop.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What kind of projects have you worked on? <i class="fa-solid fa-plus"></i></button>
+        <div class="faq-answer">I've worked on projects including Fetal Health Care, College Finder, Gymso, Village Management, Sellam Enterprises, Turfbook and other web applications.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What are your goals? <i class="fa-solid fa-plus"></i></button>
+        <div class="faq-answer">My goal is to become an industry-ready full stack developer by building impactful real-world applications, collaborating with teams and continuously improving my skills.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What makes you unique? <i class="fa-solid fa-plus"></i></button>
+        <div class="faq-answer">I combine academic knowledge with practical project experience. My ability to learn, adapt and apply new technologies helps me approach development challenges with confidence.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--bg2)">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span>Have a Project in Mind?</span>
+      <h2>Let's <span class="highlight">Connect</span></h2>
+      <p>Have an idea or opportunity? Feel free to get in touch.</p>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <h3>Contact Information</h3>
+        <div class="contact-detail">
+          <i class="fa-solid fa-envelope"></i>
+          <div><p>Email</p><strong>mayileshwaran2005@gmail.com</strong></div>
+        </div>
+        <div class="contact-detail">
+          <i class="fa-solid fa-phone"></i>
+          <div><p>Phone</p><strong>+91 96779 29212</strong></div>
+        </div>
+        <div class="contact-detail">
+          <i class="fa-solid fa-location-dot"></i>
+          <div><p>Location</p><strong>Paravai, Madurai</strong></div>
         </div>
       </div>
-    </div> -->
-    <div class="text-center mt-4">
-      <small>
-    &copy; <span id="year"></span> Mayileshwaran | All rights reserved
-</small>
+      <form class="contact-form" id="contactForm">
+        <h3>Send a Message</h3>
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input id="name" type="text" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Your Email</label>
+          <input id="email" type="email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Write your message..." required></textarea>
+        </div>
+        <button type="submit" class="btn">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+      </form>
     </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="socials">
+   <a href="https://www.instagram.com/iam_mayilesh?knvt=dndmaDhwa2FsNGgw"
+   target="_blank" rel="noopener" aria-label="Instagram">
+  <i class="fa-brands fa-instagram"></i>
+</a>
+      <a href="mailto:mayileshwaran2005@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      <a href="tel:+919677929212" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
+    </div>
+    <p>© <span id="year"></span> Mayileshwaran Deivendran. All rights reserved.</p>
+    <p style="margin-top:5px">Designed with <span>♥</span> using Dark Blue & Green.</p>
   </div>
 </footer>
 
-  <!-- Return to Top Button -->
-  <button id="topBtn" title="Go to top"><i class="bi bi-arrow-up"></i></button>
-
-  <!-- JS Files -->
-   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-<script>AOS.init();</script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-    // Scroll-based fade-in animation
-    const faders = document.querySelectorAll('.fade-in');
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('show');
-        }
-      });
-    }, {
-      threshold: 0.1
-    });
-    faders.forEach(fade => observer.observe(fade));
-
-    // Return to Top button functionality
-    const topBtn = document.getElementById("topBtn");
-    window.onscroll = function () {
-      if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-        topBtn.style.display = "block";
-      } else {
-        topBtn.style.display = "none";
-      }
-    };
-    topBtn.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-    document.addEventListener("DOMContentLoaded", () => {
-  const skillsSection = document.getElementById("skills");
-  const skillCards = document.querySelectorAll("#skills .skill-card");
-
- 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('show');
-        // Remove observer if you want one-time effect only
-        // observer.unobserve(entry.target);
-      }
-    });
-  });
-
-  document.querySelectorAll('.fade-parallax').forEach((el) => observer.observe(el));
-
-
-  // Add alternating left/right classes to cards
-  skillCards.forEach((card, index) => {
-    if (index % 2 === 0) {
-      card.classList.add("left");
-    } else {
-      card.classList.add("right");
-    }
-  });
-
-  // Check if element is in viewport
-  function isInViewport(el) {
-    const rect = el.getBoundingClientRect();
-    return rect.top <= window.innerHeight - 100 && rect.bottom >= 0;
-  }
-
-  // Animate when in view
-  function animateSkills() {
-    if (isInViewport(skillsSection)) {
-      skillsSection.classList.add("show");
-      skillCards.forEach((card, index) => {
-        setTimeout(() => {
-          card.classList.add("show");
-        }, index * 100); // stagger animation
-      });
-    } else {
-      skillsSection.classList.remove("show");
-      skillCards.forEach(card => card.classList.remove("show"));
-    }
-  }
-
-  window.addEventListener("scroll", animateSkills);
-  animateSkills(); // Call on page load
-});
-document.addEventListener("DOMContentLoaded", () => {
-  const skillCards = document.querySelectorAll("#skills .skill-card");
-
-  // Add alternate direction classes
-  skillCards.forEach((card, index) => {
-    card.classList.add(index % 2 === 0 ? "slide-left" : "slide-right");
-  });
-
-  function isInViewport(el) {
-    const rect = el.getBoundingClientRect();
-    return rect.top <= window.innerHeight - 100 && rect.bottom >= 0;
-  }
-
-  function animateSkillCards() {
-    skillCards.forEach((card) => {
-      if (isInViewport(card)) {
-        card.classList.add("in-view");
-      } else {
-        card.classList.remove("in-view"); // for reverse animation
-      }
-    });
-  }
-
-  window.addEventListener("scroll", animateSkillCards);
-  animateSkillCards(); // Run on load
-});
-document.addEventListener("DOMContentLoaded", () => {
-  const projectSection = document.getElementById("projects");
-
-  function isInViewport(el) {
-    const rect = el.getBoundingClientRect();
-    return rect.top <= window.innerHeight - 100 && rect.bottom >= 0;
-  }
-
-  function animateProjects() {
-    if (isInViewport(projectSection)) {
-      projectSection.classList.add("show");
-    } else {
-      projectSection.classList.remove("show");
-    }
-  }
-
-  window.addEventListener("scroll", animateProjects);
-  animateProjects(); // on page load
-});
-document.addEventListener("DOMContentLoaded", () => {
-  const studiesSection = document.getElementById("studies");
-
-  function isInViewport(el) {
-    const rect = el.getBoundingClientRect();
-    return rect.top <= window.innerHeight - 100 && rect.bottom >= 0;
-  }
-
-  function animateStudies() {
-    if (isInViewport(studiesSection)) {
-      studiesSection.classList.add("show");
-    } else {
-      studiesSection.classList.remove("show");
-    }
-  }
-
-  window.addEventListener("scroll", animateStudies);
-  animateStudies(); // Trigger once on load
-});
-document.addEventListener("DOMContentLoaded", () => {
-  // Select all cards in projects and studies section
-  const revealElements = document.querySelectorAll("#projects .card, #studies .shadow");
-
-  function isInViewport(el) {
-    const rect = el.getBoundingClientRect();
-    return rect.top <= window.innerHeight - 100 && rect.bottom >= 0;
-  }
-
-  function animateOnScroll() {
-    revealElements.forEach((el, index) => {
-      if (isInViewport(el)) {
-        setTimeout(() => el.classList.add("show"), index * 100); // staggered animation
-      } else {
-        el.classList.remove("show");
-      }
-    });
-  }
-
-  window.addEventListener("scroll", animateOnScroll);
-  animateOnScroll(); // Initial trigger on load
-});
-
-  const toggleBtn = document.getElementById("darkToggle");
-  toggleBtn.addEventListener("click", () => {
-    document.body.classList.toggle("dark-mode");
-
-    const icon = toggleBtn.querySelector("i");
-    icon.classList.toggle("bi-moon");
-    icon.classList.toggle("bi-brightness-high");
-  });
-  const text = "Full Stack Web Developer";
-  let index = 0;
-
-  function typeWriter() {
-    if (index < text.length) {
-      document.getElementById("typewriter-text").textContent += text.charAt(index);
-      index++;
-      setTimeout(typeWriter, 100); // Adjust speed if needed
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", typeWriter);
-
-</script>
-
-  
-
 <script>
-const toggleBtn = document.getElementById("darkToggle");
-toggleBtn.addEventListener("click", () => {
-  document.body.classList.toggle("dark-mode");
-  const icon = toggleBtn.querySelector("i");
-  icon.classList.toggle("bi-moon");
-  icon.classList.toggle("bi-brightness-high");
-});
- document.getElementById("darkToggle").addEventListener("click", () => {
-    console.log("Dark mode class applied?", document.body.classList.contains("dark-mode"));
-    console.log("Home section bg:", getComputedStyle(document.getElementById("home")).backgroundColor);
-  });
-</script>
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
 
+menuBtn.addEventListener('click', () => {
+  navLinks.classList.toggle('show');
+  menuBtn.innerHTML = navLinks.classList.contains('show')
+    ? '<i class="fa-solid fa-xmark"></i>'
+    : '<i class="fa-solid fa-bars"></i>';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('show');
+    menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+  });
+});
+
+document.querySelectorAll('.faq-question').forEach(button => {
+  button.addEventListener('click', () => {
+    button.parentElement.classList.toggle('open');
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  const subject = encodeURIComponent('Portfolio Contact - ' + name);
+  const body = encodeURIComponent(
+    'Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message
+  );
+
+  window.location.href =
+    'mailto:mayileshwaran2005@gmail.com?subject=' + subject + '&body=' + body;
+});
+</script>
 </body>
 </html>
